@@ -1,0 +1,81 @@
+/* 기본 리셋 및 배경 */
+body { margin: 0; padding: 0; background-color: #141414; color: white; font-family: sans-serif; }
+
+/* 헤더 */
+header {
+    position: fixed; top: 0; width: 100%; padding: 20px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+    z-index: 1000; box-sizing: border-box;
+}
+.nav-logo { font-size: 28px; font-weight: 900; color: #e50914; cursor: pointer; }
+.join-btn { background: #e50914; color: white; padding: 10px 22px; border-radius: 4px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.join-btn:hover { background: #ff0a16; transform: scale(1.05); }
+
+/* 로비 */
+.lobby {
+    height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    background: linear-gradient(to top, #141414 10%, transparent 50%),
+    linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.3)),
+    url('https://unsplash.com');
+    background-size: cover; background-position: center; position: relative;
+}
+
+/* 텍스트가 부드럽게 위로 올라오며 나타나는 애니메이션 */
+.lobby-content {
+    text-align: center;
+    animation: fadeInUp 1s ease-out;
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo-main { font-size: 4.5rem; margin: 0 0 10px 0; color: #e50914; font-weight: 900; letter-spacing: -2px; }
+.sub-text { font-size: 1.3rem; margin: 0 0 30px 0; color: #e5e5e5; font-weight: 300; }
+
+/* 검색바 */
+.search-bar {
+    display: flex; gap: 10px; background: rgba(0,0,0,0.75); padding: 8px 8px 8px 25px;
+    border-radius: 50px; border: 1px solid rgba(255,255,255,0.3); transition: 0.3s;
+}
+.search-bar:focus-within { border-color: #e50914; box-shadow: 0 0 15px rgba(229, 9, 20, 0.4); }
+.search-bar input { background: transparent; border: none; color: white; width: 350px; font-size: 16px; outline: none; }
+.search-bar button { background: #e50914; color: white; border: none; padding: 12px 30px; border-radius: 50px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.search-bar button:hover { background: #ff0a16; }
+
+/* 로비 하단 플레이어 느낌의 HUD UI */
+.lobby-hud {
+    position: absolute; bottom: 30px; left: 0; width: 100%;
+    padding: 0 5%; box-sizing: border-box; display: flex;
+    justify-content: space-between; align-items: center;
+}
+.hud-left { display: flex; align-items: center; gap: 10px; }
+.age-tag { background: rgba(0, 0, 0, 0.6); border: 1px solid #ff0a16; color: #ff0a16; font-weight: bold; font-size: 13px; padding: 4px 8px; border-radius: 4px; }
+.audio-tag { background: rgba(0, 0, 0, 0.6); border: 1px solid #555; color: #ccc; font-size: 12px; padding: 4px 8px; border-radius: 4px; }
+.hud-right .explore-btn { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px); border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; font-size: 13px; padding: 8px 16px; border-radius: 30px; cursor: pointer; transition: 0.3s; }
+.hud-right .explore-btn:hover { background: #e50914; border-color: #e50914; transform: scale(1.05); }
+
+/* 리스트 및 카드 */
+.content { padding: 40px 5%; }
+.section-title { font-size: 22px; font-weight: bold; margin-bottom: 20px; border-left: 5px solid #e50914; padding-left: 10px; }
+
+#movie-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 25px; }
+.movie-card { background: #1f1f1f; border-radius: 10px; overflow: hidden; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.movie-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(229, 9, 20, 0.2); }
+.movie-card img { width: 100%; height: 280px; object-fit: cover; }
+.movie-card h4 { margin: 15px; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 상세창 */
+#detail { background: #262626; padding: 30px; border-radius: 15px; margin-bottom: 40px; display: none; border: 1px solid #333; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+
+/* 모달 */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; }
+.modal-content { background: #181818; padding: 40px; border-radius: 10px; width: 100%; max-width: 350px; position: relative; border: 1px solid #333; text-align: left; animation: modalPop 0.3s ease-out; }
+@keyframes modalPop { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+.modal-content h2 { color: #fff; margin-bottom: 20px; font-size: 28px; }
+.modal-content input { width: 100%; padding: 14px; margin-bottom: 12px; background: #2b2b2b; border: 1px solid #444; border-radius: 5px; color: white; box-sizing: border-box; font-size: 15px; }
+.modal-content input:focus { border-color: #e50914; outline: none; }
+.submit-btn { width: 100%; padding: 15px; background: #e50914; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 16px; }
+.submit-btn:hover { background: #ff0a16; }
+.close-btn { width: 100%; background: none; border: none; color: #888; margin-top: 15px; cursor: pointer; font-size: 14px; }

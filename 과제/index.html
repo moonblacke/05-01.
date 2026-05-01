@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIE FLIX</title>
+    <!-- CSS 파일 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 상단 헤더 -->
+<header>
+    <div class="nav-logo" onclick="location.reload()">MOVIE FLIX</div>
+    <nav>
+        <button class="join-btn" onclick="openJoin()">회원가입</button>
+    </nav>
+</header>
+
+<!-- 회원가입 모달 -->
+<div id="join-modal" class="modal-overlay">
+    <div class="modal-content">
+        <h2>회원가입</h2>
+        <input type="text" id="join-id" placeholder="아이디">
+        <input type="text" id="join-name" placeholder="이름">
+        <input type="password" id="join-pw" placeholder="비밀번호">
+        <input type="email" id="join-email" placeholder="이메일">
+        <input type="date" id="join-birth">
+        <button class="submit-btn" onclick="saveUser()">가입 완료</button>
+        <button class="close-btn" onclick="closeJoin()">닫기</button>
+    </div>
+</div>
+
+<!-- 로비 섹션 -->
+<div class="lobby">
+    <div class="lobby-content">
+        <h1 class="logo-main">MOVIE FLIX</h1>
+        <p class="sub-text">영화, 시리즈 등을 무제한으로 즐기세요.</p>
+
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="영문 제목(frozen)이나 '범죄도시' 입력">
+            <button onclick="searchMovies()">영화 검색</button>
+        </div>
+    </div>
+
+    <!-- 트렌디한 하단 HUD UI (고인물 느낌의 마우스 스크롤 제거) -->
+    <div class="lobby-hud">
+        <div class="hud-left">
+            <span class="age-tag">15+</span>
+            <span class="audio-tag">🔊 한국어 (Original)</span>
+        </div>
+        <div class="hud-right" onclick="window.scrollTo({ top: 600, behavior: 'smooth' })">
+            <span class="explore-btn">아래로 탐색하기 ▾</span>
+        </div>
+    </div>
+</div>
+
+<!-- 영화 정보 섹션 -->
+<div class="content">
+    <div id="detail"></div>
+    <div class="section-title">최신 검색 결과</div>
+    <div id="movie-list"></div>
+</div>
+
+<!-- JS 파일 연결 -->
+<script src="app.js"></script>
+</body>
+</html>
